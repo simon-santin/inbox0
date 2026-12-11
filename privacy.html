@@ -3,90 +3,491 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Inbox0 — Privacy Policy</title>
+<script>document.documentElement.classList.add('js');</script>
 <style>
-  :root { --ink:#1c1c1e; --muted:#6b6b70; --accent:#e8820c; --line:#e6e6e9; --bg:#faf9f7; }
+  :root { --ink:#1c1c1e; --muted:#6b6b70; --accent:#e8820c; --line:#e6e6e9; --bg:#faf9f7; --card:#fff; --hi:#fff6ec; --hiline:#f4cf9c; --btn:#c86a00; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#f0f2f5; --muted:#9aa3b2; --accent:#f59a2e; --line:#2e3a4d; --bg:#1a2332; --card:#1d3049; --hi:#2a3446; --hiline:#4a4030; --btn:#d9780a; }
+  }
   * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
   body { margin:0; background:var(--bg); color:var(--ink);
-    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Noto Sans JP","Noto Sans KR",sans-serif;
     -webkit-font-smoothing:antialiased; }
-  .wrap { max-width:680px; margin:0 auto; padding:48px 24px 80px; }
+  .wrap { max-width:680px; margin:0 auto; padding:24px 20px 64px; }
+  header.top { display:flex; justify-content:space-between; align-items:center; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--line); }
   .brand { font-size:24px; font-weight:800; letter-spacing:-.02em; text-decoration:none; color:var(--ink); }
   .brand span { color:var(--accent); }
-  .nav { margin:20px 0 8px; font-size:14px; }
-  .nav a { color:var(--accent); text-decoration:none; }
-  h1 { font-size:28px; letter-spacing:-.02em; margin:28px 0 4px; }
-  .updated { color:var(--muted); font-size:14px; margin:0 0 24px; }
-  h2 { font-size:15px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:32px 0 6px; }
+  html:not(.js) .sel { display:none; }
+  #lang { font:inherit; font-size:14px; font-weight:600; color:var(--ink); background:var(--card); border:1px solid var(--line);
+    border-radius:8px; padding:6px 10px; min-width:9.5em; max-width:60vw; }
+  .l { padding-top:8px; }
+  html.js .l { display:none; }
+  html.js .l.on { display:block; }
+  .nav { margin:16px 0 0; font-size:14px; }
+  .nav a { color:var(--accent); text-decoration:none; margin-right:14px; }
+  noscript .nojs { margin:14px 0 0; font-size:14px; }
+  noscript .nojs a { color:var(--accent); margin-right:12px; }
+  h1 { font-size:28px; letter-spacing:-.02em; margin:24px 0 4px; line-height:1.25; }
+  .updated { color:var(--muted); font-size:14px; margin:0 0 20px; }
   p { margin:0 0 14px; }
   a { color:var(--accent); }
-  hr { border:0; border-top:1px solid var(--line); margin:48px 0; }
-  .lang { color:var(--muted); font-size:13px; letter-spacing:.04em; text-transform:uppercase; margin:0 0 20px; }
-  footer { margin-top:56px; color:var(--muted); font-size:13px; }
+  .short { background:var(--hi); border:1px solid var(--hiline); border-radius:14px; padding:16px 18px; margin:0 0 22px; }
+  .short h2 { font-size:15px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:0 0 10px; }
+  .short ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+  .short li { display:flex; gap:12px; align-items:flex-start; margin:0; }
+  .short .e { font-size:22px; line-height:1.3; flex:0 0 auto; }
+  details { border-top:1px solid var(--line); }
+  details:last-of-type { border-bottom:1px solid var(--line); }
+  summary { cursor:pointer; list-style:none; padding:14px 28px 14px 0; position:relative; font-size:16px; font-weight:600;
+    color:var(--ink); }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; position:absolute; right:4px; top:10px; font-size:22px; font-weight:400; color:var(--accent); }
+  details[open] > summary::after { content:"\2212"; }
+  details[open] > summary { color:var(--ink); }
+  details > :not(summary) { }
+  details > p:last-child { margin-bottom:16px; }
+  summary:focus-visible, #lang:focus-visible, .btn:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .contact { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 22px; margin:18px 0 24px; text-align:center; }
+  .contact p { margin:0 0 12px; }
+  .contact p:last-child { margin:0; color:var(--muted); }
+  .btn { display:inline-block; background:var(--btn); color:#fff; text-decoration:none; font-weight:700; font-size:17px;
+    border-radius:12px; padding:12px 20px; word-break:break-all; }
+  h2.plain { font-size:15px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:28px 0 6px; }
+  ul.faq { padding:0; margin:0; }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  @media print {
+    #lang, header.top .sel, .nav, noscript { display:none !important; }
+    body { background:#fff; color:#000; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <a class="brand" href="index.html">Inbox<span>0</span></a>
-  <nav class="nav"><a href="#en">English</a> · <a href="#es">Español</a> · <a href="support.html">Support</a></nav>
+  <header class="top">
+    <a class="brand" href="index.html">Inbox<span>0</span></a>
+    <span class="sel"><select id="lang" aria-label="Language"></select></span>
+  </header>
+  <noscript><p class="nojs"><a href="#en">English</a> <a href="#es">Español</a></p></noscript>
 
-  <section id="en">
-    <p class="lang">English</p>
+<!-- lang:en -->
+  <section class="l" lang="en" id="en" data-title="Inbox0 — Privacy Policy" data-label="Language">
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: 4 December 2026</p>
+    <p class="updated">Last updated: December 4, 2026</p>
+    <div class="short">
+      <h2>In short</h2>
+      <ul>
+        <li><span class="e" aria-hidden="true">🙅</span><span>No account or sign-up needed.</span></li>
+        <li><span class="e" aria-hidden="true">🛡️</span><span>We do not collect your data: no analytics, no advertising, no third-party tracking, and no servers of our own.</span></li>
+        <li><span class="e" aria-hidden="true">☁️</span><span>Your data stays on your device and, if you enable iCloud, in your own private iCloud account.</span></li>
+        <li><span class="e" aria-hidden="true">🧠</span><span>AI features run on your device; Private Cloud Compute is optional and off by default.</span></li>
+      </ul>
+    </div>
     <p>Inbox0 is designed to keep your data yours.</p>
-    <h2>No account, no sign-up</h2>
-    <p>Inbox0 does not require an account or login.</p>
-    <h2>We do not collect your data</h2>
-    <p>Inbox0 has no analytics, no advertising, no third-party tracking, and no servers of our own. The developer cannot see your tasks, notes, or any of your content.</p>
-    <h2>Your data stays with you</h2>
-    <p>Your content is stored on your device and, if you enable iCloud, synced across your devices through Apple’s CloudKit using your own private iCloud account. This data is not accessible to the developer.</p>
-    <h2>On-device intelligence</h2>
-    <p>AI features (classification, extraction, semantic search, summaries) run on your device using Apple Intelligence and CoreML. No content is sent anywhere for these features, unless you turn on Private Cloud Compute (below).</p>
-    <h2>Private Cloud Compute (optional)</h2>
-    <p>Inbox0 can use Private Cloud Compute, Apple’s infrastructure, for some AI features. It is optional and off by default: it is used only if you turn it on in Settings › Artificial Intelligence. When it is on, some features send their content (for example your tasks, your schedule and Journal summaries) to Private Cloud Compute to generate the response. According to Apple, Private Cloud Compute does not store this data or make it accessible to Apple. Inbox0 does not send this data to any third party, and we never receive or store it. If you turn it off, everything is processed on your device again.</p>
-    <h2>Permissions you control</h2>
-    <p>Camera (document scanning/OCR), microphone and speech recognition (voice capture), contacts (delegating a “waiting-for” to a person), location (optional context reminders / geofencing), and calendar/reminders (optional integration) are used only for the stated feature, only after you grant permission, and only on your device.</p>
-    <h2>Third parties</h2>
-    <p>Apple processes your iCloud sync, your Private Cloud Compute requests if you turn it on, and, if you buy Inbox0 Pro, your purchase, under Apple’s own privacy policy.</p>
-    <h2>Children</h2>
-    <p>Inbox0 collects nothing from anyone.</p>
-    <h2>Changes</h2>
-    <p>We will update this page if this policy changes.</p>
-    <h2>Contact</h2>
-    <p><a href="mailto:inbox0.app@gmail.com">inbox0.app@gmail.com</a></p>
+    <details><summary>No account, no sign-up</summary>
+      <p>Inbox0 does not require an account or login.</p>
+    </details>
+    <details><summary>We do not collect your data</summary>
+      <p>Inbox0 has no analytics, no advertising, no third-party tracking, and no servers of our own. The developer cannot see your tasks, notes, or any of your content.</p>
+    </details>
+    <details><summary>Your data stays with you</summary>
+      <p>Your content is stored on your device and, if you enable iCloud, synced across your devices through Apple’s CloudKit using your own private iCloud account. This data is not accessible to the developer.</p>
+    </details>
+    <details><summary>On-device intelligence</summary>
+      <p>AI features (classification, extraction, semantic search, summaries) run on your device using Apple Intelligence and CoreML. No content is sent anywhere for these features, unless you turn on Private Cloud Compute (below).</p>
+    </details>
+    <details><summary>Private Cloud Compute (optional)</summary>
+      <p>Inbox0 can use Private Cloud Compute, Apple’s infrastructure, for some AI features. It is optional and off by default: it is used only if you turn it on in Settings › Artificial Intelligence. When it is on, some features send their content (for example your tasks, your schedule and Journal summaries) to Private Cloud Compute to generate the response. According to Apple, Private Cloud Compute does not store this data or make it accessible to Apple. Inbox0 does not send this data to any third party, and we never receive or store it. If you turn it off, everything is processed on your device again.</p>
+    </details>
+    <details><summary>Permissions you control</summary>
+      <p>Camera (document scanning/OCR), microphone and speech recognition (voice capture), contacts (delegating a “waiting-for” to a person), location (optional context reminders / geofencing), and calendar/reminders (optional integration) are used only for the stated feature, only after you grant permission, and only on your device.</p>
+    </details>
+    <details><summary>Third parties</summary>
+      <p>Apple processes your iCloud sync, your Private Cloud Compute requests if you turn it on, and, if you buy Inbox0 Pro, your purchase, under Apple’s own privacy policy.</p>
+    </details>
+    <details><summary>Children</summary>
+      <p>Inbox0 collects nothing from anyone.</p>
+    </details>
+    <details><summary>Changes</summary>
+      <p>We will update this page if this policy changes.</p>
+    </details>
+    <details><summary>Contact</summary>
+      <p><a href="mailto:inbox0.app@gmail.com">inbox0.app@gmail.com</a></p>
+    </details>
+    <p class="nav"><a href="support.html#en">Support</a></p>
   </section>
+<!-- /lang:en -->
 
-  <hr>
-
-  <section id="es">
-    <p class="lang">Español</p>
+<!-- lang:es -->
+  <section class="l" lang="es" id="es" data-title="Inbox0 — Política de privacidad" data-label="Idioma">
     <h1>Política de privacidad</h1>
     <p class="updated">Última actualización: 4 de diciembre de 2026</p>
+    <div class="short">
+      <h2>En resumen</h2>
+      <ul>
+        <li><span class="e" aria-hidden="true">🙅</span><span>Sin cuenta ni registro.</span></li>
+        <li><span class="e" aria-hidden="true">🛡️</span><span>No recopilamos tus datos: ni analítica, ni publicidad, ni rastreo de terceros, ni servidores propios.</span></li>
+        <li><span class="e" aria-hidden="true">☁️</span><span>Tus datos se quedan en tu dispositivo y, si activas iCloud, en tu propia cuenta privada de iCloud.</span></li>
+        <li><span class="e" aria-hidden="true">🧠</span><span>Las funciones de IA se ejecutan en tu dispositivo; Private Cloud Compute es opcional y viene desactivado.</span></li>
+      </ul>
+    </div>
     <p>Inbox0 está diseñada para que tus datos sigan siendo tuyos.</p>
-    <h2>Sin cuenta, sin registro</h2>
-    <p>Inbox0 no requiere cuenta ni inicio de sesión.</p>
-    <h2>No recopilamos tus datos</h2>
-    <p>Inbox0 no tiene analítica, ni publicidad, ni rastreo de terceros, ni servidores propios. El desarrollador no puede ver tus tareas, notas ni ningún contenido tuyo.</p>
-    <h2>Tus datos se quedan contigo</h2>
-    <p>Tu contenido se guarda en tu dispositivo y, si activas iCloud, se sincroniza entre tus dispositivos mediante CloudKit de Apple con tu propia cuenta privada de iCloud. El desarrollador no tiene acceso a esos datos.</p>
-    <h2>Inteligencia en el dispositivo</h2>
-    <p>Las funciones de IA (clasificación, extracción, búsqueda semántica, resúmenes) se ejecutan en tu dispositivo con Apple Intelligence y CoreML. No se envía contenido a ningún sitio para estas funciones, salvo que actives Private Cloud Compute (abajo).</p>
-    <h2>Private Cloud Compute (opcional)</h2>
-    <p>Inbox0 puede usar Private Cloud Compute, la infraestructura de Apple, para algunas funciones de inteligencia artificial. Es opcional y viene desactivado: solo se usa si lo activas en Ajustes › Inteligencia Artificial. Con la opción activada, algunas funciones envían su contenido (por ejemplo, el de tus tareas, tu agenda y los resúmenes del Diario) a Private Cloud Compute para generar la respuesta. Según Apple, Private Cloud Compute no almacena esos datos ni los hace accesibles a Apple. Inbox0 no envía estos datos a ningún tercero, y nosotros nunca los recibimos ni los guardamos. Si lo desactivas, todo vuelve a procesarse en tu dispositivo.</p>
-    <h2>Permisos que tú controlas</h2>
-    <p>Cámara (escaneo/OCR), micrófono y reconocimiento de voz (captura por voz), contactos (delegar un “en espera” a una persona), ubicación (recordatorios por contexto / geolocalización, opcional) y calendario/recordatorios (integración opcional) se usan solo para la función indicada, solo tras concederlos, y solo en tu dispositivo.</p>
-    <h2>Terceros</h2>
-    <p>Apple procesa tu sincronización de iCloud, tus peticiones a Private Cloud Compute si lo activas y, si compras Inbox0 Pro, tu compra, bajo su propia política de privacidad.</p>
-    <h2>Menores</h2>
-    <p>Inbox0 no recopila nada de nadie.</p>
-    <h2>Cambios</h2>
-    <p>Actualizaremos esta página si la política cambia.</p>
-    <h2>Contacto</h2>
-    <p><a href="mailto:inbox0.app@gmail.com">inbox0.app@gmail.com</a></p>
+    <details><summary>Sin cuenta, sin registro</summary>
+      <p>Inbox0 no requiere cuenta ni inicio de sesión.</p>
+    </details>
+    <details><summary>No recopilamos tus datos</summary>
+      <p>Inbox0 no tiene analítica, ni publicidad, ni rastreo de terceros, ni servidores propios. El desarrollador no puede ver tus tareas, notas ni ningún contenido tuyo.</p>
+    </details>
+    <details><summary>Tus datos se quedan contigo</summary>
+      <p>Tu contenido se guarda en tu dispositivo y, si activas iCloud, se sincroniza entre tus dispositivos mediante CloudKit de Apple con tu propia cuenta privada de iCloud. El desarrollador no tiene acceso a esos datos.</p>
+    </details>
+    <details><summary>Inteligencia en el dispositivo</summary>
+      <p>Las funciones de IA (clasificación, extracción, búsqueda semántica, resúmenes) se ejecutan en tu dispositivo con Apple Intelligence y CoreML. No se envía contenido a ningún sitio para estas funciones, salvo que actives Private Cloud Compute (abajo).</p>
+    </details>
+    <details><summary>Private Cloud Compute (opcional)</summary>
+      <p>Inbox0 puede usar Private Cloud Compute, la infraestructura de Apple, para algunas funciones de inteligencia artificial. Es opcional y viene desactivado: solo se usa si lo activas en Ajustes › Inteligencia Artificial. Con la opción activada, algunas funciones envían su contenido (por ejemplo, el de tus tareas, tu agenda y los resúmenes del Diario) a Private Cloud Compute para generar la respuesta. Según Apple, Private Cloud Compute no almacena esos datos ni los hace accesibles a Apple. Inbox0 no envía estos datos a ningún tercero, y nosotros nunca los recibimos ni los guardamos. Si lo desactivas, todo vuelve a procesarse en tu dispositivo.</p>
+    </details>
+    <details><summary>Permisos que tú controlas</summary>
+      <p>Cámara (escaneo/OCR), micrófono y reconocimiento de voz (captura por voz), contactos (delegar un “en espera” a una persona), ubicación (recordatorios por contexto / geolocalización, opcional) y calendario/recordatorios (integración opcional) se usan solo para la función indicada, solo tras concederlos, y solo en tu dispositivo.</p>
+    </details>
+    <details><summary>Terceros</summary>
+      <p>Apple procesa tu sincronización de iCloud, tus peticiones a Private Cloud Compute si lo activas y, si compras Inbox0 Pro, tu compra, bajo su propia política de privacidad.</p>
+    </details>
+    <details><summary>Menores</summary>
+      <p>Inbox0 no recopila nada de nadie.</p>
+    </details>
+    <details><summary>Cambios</summary>
+      <p>Actualizaremos esta página si la política cambia.</p>
+    </details>
+    <details><summary>Contacto</summary>
+      <p><a href="mailto:inbox0.app@gmail.com">inbox0.app@gmail.com</a></p>
+    </details>
+    <p class="nav"><a href="support.html#es">Soporte</a></p>
   </section>
+<!-- /lang:es -->
+<!-- lang:de -->
+  <section class="l" lang="de" id="de" data-title="Inbox0 — Datenschutzerklärung" data-label="Sprache">
+    <h1>Datenschutzerklärung</h1>
+    <p class="updated">Zuletzt aktualisiert: 4. Dezember 2026</p>
+    <div class="short">
+      <h2>Kurz gesagt</h2>
+      <ul>
+        <li><span class="e" aria-hidden="true">🙅</span><span>Kein Account und keine Registrierung nötig.</span></li>
+        <li><span class="e" aria-hidden="true">🛡️</span><span>Wir erheben keine Daten von dir: keine Analysen, keine Werbung, kein Tracking durch Dritte und keine eigenen Server.</span></li>
+        <li><span class="e" aria-hidden="true">☁️</span><span>Deine Daten bleiben auf deinem Gerät und, wenn du iCloud aktivierst, in deinem eigenen privaten iCloud-Account.</span></li>
+        <li><span class="e" aria-hidden="true">🧠</span><span>KI-Funktionen laufen auf deinem Gerät; Private Cloud Compute ist optional und standardmäßig ausgeschaltet.</span></li>
+      </ul>
+    </div>
+    <p>Inbox0 ist so gestaltet, dass deine Daten deine Daten bleiben.</p>
+    <details><summary>Kein Account, keine Registrierung</summary>
+      <p>Inbox0 erfordert weder einen Account noch eine Anmeldung.</p>
+    </details>
+    <details><summary>Wir erheben keine Daten von dir</summary>
+      <p>Inbox0 hat keine Analysen, keine Werbung, kein Tracking durch Dritte und keine eigenen Server. Der Entwickler kann weder deine Aufgaben und Notizen noch irgendeinen anderen Inhalt von dir sehen.</p>
+    </details>
+    <details><summary>Deine Daten bleiben bei dir</summary>
+      <p>Deine Inhalte werden auf deinem Gerät gespeichert und, wenn du iCloud aktivierst, über Apples CloudKit mit deinem eigenen privaten iCloud-Account auf deinen Geräten synchronisiert. Auf diese Daten hat der Entwickler keinen Zugriff.</p>
+    </details>
+    <details><summary>Intelligenz auf dem Gerät</summary>
+      <p>KI-Funktionen (Klassifizierung, Extraktion, semantische Suche, Zusammenfassungen) laufen mit Apple Intelligence und CoreML auf deinem Gerät. Für diese Funktionen werden keine Inhalte irgendwohin gesendet, es sei denn, du schaltest Private Cloud Compute ein (siehe unten).</p>
+    </details>
+    <details><summary>Private Cloud Compute (optional)</summary>
+      <p>Inbox0 kann für einige KI-Funktionen Private Cloud Compute nutzen, die Infrastruktur von Apple. Es ist optional und standardmäßig ausgeschaltet: Es wird nur verwendet, wenn du es unter Einstellungen › Künstliche Intelligenz einschaltest. Ist es eingeschaltet, senden einige Funktionen ihre Inhalte (zum Beispiel deine Aufgaben, deinen Zeitplan und Zusammenfassungen deines Tagebuchs) an Private Cloud Compute, um die Antwort zu erzeugen. Laut Apple speichert Private Cloud Compute diese Daten nicht und macht sie auch für Apple nicht zugänglich. Inbox0 sendet diese Daten an keine dritte Partei, und wir erhalten oder speichern sie niemals. Wenn du es ausschaltest, wird wieder alles auf deinem Gerät verarbeitet.</p>
+    </details>
+    <details><summary>Berechtigungen, die du kontrollierst</summary>
+      <p>Kamera (Dokumente scannen/OCR), Mikrofon und Spracherkennung (Spracheingabe), Kontakte (ein „Wartet auf“ an eine Person delegieren), Standort (optionale Kontext-Erinnerungen / Geofencing) und Kalender/Erinnerungen (optionale Integration) werden nur für die genannte Funktion verwendet, nur nachdem du die Berechtigung erteilt hast, und nur auf deinem Gerät.</p>
+    </details>
+    <details><summary>Dritte</summary>
+      <p>Apple verarbeitet deine iCloud-Synchronisierung, deine Anfragen an Private Cloud Compute, falls du es einschaltest, und, wenn du Inbox0 Pro kaufst, deinen Kauf, und zwar nach Apples eigener Datenschutzrichtlinie.</p>
+    </details>
+    <details><summary>Kinder</summary>
+      <p>Inbox0 erhebt von niemandem irgendetwas.</p>
+    </details>
+    <details><summary>Änderungen</summary>
+      <p>Wir aktualisieren diese Seite, wenn sich diese Richtlinie ändert.</p>
+    </details>
+    <details><summary>Kontakt</summary>
+      <p><a href="mailto:inbox0.app@gmail.com">inbox0.app@gmail.com</a></p>
+    </details>
+    <p class="nav"><a href="support.html#de">Support</a></p>
+  </section>
+<!-- /lang:de -->
+<!-- lang:fr -->
+  <section class="l" lang="fr" id="fr" data-title="Inbox0 — Politique de confidentialité" data-label="Langue">
+    <h1>Politique de confidentialité</h1>
+    <p class="updated">Dernière mise à jour : 4 décembre 2026</p>
+    <div class="short">
+      <h2>En bref</h2>
+      <ul>
+        <li><span class="e" aria-hidden="true">🙅</span><span>Aucun compte ni inscription nécessaire.</span></li>
+        <li><span class="e" aria-hidden="true">🛡️</span><span>Nous ne collectons pas tes données : aucune analyse d’usage, aucune publicité, aucun suivi par des tiers et aucun serveur à nous.</span></li>
+        <li><span class="e" aria-hidden="true">☁️</span><span>Tes données restent sur ton appareil et, si tu actives iCloud, dans ton propre compte iCloud privé.</span></li>
+        <li><span class="e" aria-hidden="true">🧠</span><span>Les fonctionnalités d’IA s’exécutent sur ton appareil ; Private Cloud Compute est optionnel et désactivé par défaut.</span></li>
+      </ul>
+    </div>
+    <p>Inbox0 est conçu pour que tes données restent les tiennes.</p>
+    <details><summary>Pas de compte, pas d’inscription</summary>
+      <p>Inbox0 ne demande ni compte ni connexion.</p>
+    </details>
+    <details><summary>Nous ne collectons pas tes données</summary>
+      <p>Inbox0 n’a ni outil d’analyse, ni publicité, ni suivi par des tiers, ni serveur à lui. Le développeur ne peut voir ni tes tâches, ni tes notes, ni aucun de tes contenus.</p>
+    </details>
+    <details><summary>Tes données restent chez toi</summary>
+      <p>Ton contenu est stocké sur ton appareil et, si tu actives iCloud, synchronisé entre tes appareils via CloudKit d’Apple, avec ton propre compte iCloud privé. Le développeur n’a pas accès à ces données.</p>
+    </details>
+    <details><summary>Intelligence sur l’appareil</summary>
+      <p>Les fonctionnalités d’IA (classification, extraction, recherche sémantique, résumés) s’exécutent sur ton appareil avec Apple Intelligence et CoreML. Aucun contenu n’est envoyé nulle part pour ces fonctionnalités, sauf si tu actives Private Cloud Compute (voir ci-dessous).</p>
+    </details>
+    <details><summary>Private Cloud Compute (optionnel)</summary>
+      <p>Inbox0 peut utiliser Private Cloud Compute, l’infrastructure d’Apple, pour certaines fonctionnalités d’IA. C’est optionnel et désactivé par défaut : il n’est utilisé que si tu l’actives dans Réglages › Intelligence artificielle. Lorsqu’il est activé, certaines fonctionnalités envoient leur contenu (par exemple tes tâches, ton emploi du temps et les résumés du Journal) à Private Cloud Compute pour générer la réponse. Selon Apple, Private Cloud Compute ne conserve pas ces données et ne les rend pas accessibles à Apple. Inbox0 n’envoie ces données à aucun tiers, et nous ne les recevons ni ne les conservons jamais. Si tu le désactives, tout est de nouveau traité sur ton appareil.</p>
+    </details>
+    <details><summary>Permissions que tu contrôles</summary>
+      <p>L’appareil photo (numérisation de documents/OCR), le micro et la reconnaissance vocale (saisie vocale), les contacts (déléguer une « En attente » à une personne), la localisation (rappels contextuels/géorepérage, optionnels) et le calendrier/les rappels (intégration optionnelle) ne sont utilisés que pour la fonctionnalité indiquée, uniquement après ton autorisation, et uniquement sur ton appareil.</p>
+    </details>
+    <details><summary>Tiers</summary>
+      <p>Apple traite ta synchronisation iCloud, tes requêtes Private Cloud Compute si tu l’actives et, si tu achètes Inbox0 Pro, ton achat, selon la propre politique de confidentialité d’Apple.</p>
+    </details>
+    <details><summary>Enfants</summary>
+      <p>Inbox0 ne collecte rien auprès de personne.</p>
+    </details>
+    <details><summary>Modifications</summary>
+      <p>Nous mettrons cette page à jour si cette politique change.</p>
+    </details>
+    <details><summary>Contact</summary>
+      <p><a href="mailto:inbox0.app@gmail.com">inbox0.app@gmail.com</a></p>
+    </details>
+    <p class="nav"><a href="support.html#fr">Assistance</a></p>
+  </section>
+<!-- /lang:fr -->
+<!-- lang:it -->
+  <section class="l" lang="it" id="it" data-title="Inbox0 — Informativa sulla privacy" data-label="Lingua">
+    <h1>Informativa sulla privacy</h1>
+    <p class="updated">Ultimo aggiornamento: 4 dicembre 2026</p>
+    <div class="short">
+      <h2>In breve</h2>
+      <ul>
+        <li><span class="e" aria-hidden="true">🙅</span><span>Nessun account né registrazione necessari.</span></li>
+        <li><span class="e" aria-hidden="true">🛡️</span><span>Non raccogliamo i tuoi dati: niente analisi, niente pubblicità, niente tracciamento di terze parti e nessun server nostro.</span></li>
+        <li><span class="e" aria-hidden="true">☁️</span><span>I tuoi dati restano sul tuo dispositivo e, se attivi iCloud, nel tuo account iCloud privato.</span></li>
+        <li><span class="e" aria-hidden="true">🧠</span><span>Le funzioni di IA vengono eseguite sul tuo dispositivo; Private Cloud Compute è facoltativo e disattivato per impostazione predefinita.</span></li>
+      </ul>
+    </div>
+    <p>Inbox0 è progettata per fare in modo che i tuoi dati restino tuoi.</p>
+    <details><summary>Nessun account, nessuna registrazione</summary>
+      <p>Inbox0 non richiede un account né un accesso.</p>
+    </details>
+    <details><summary>Non raccogliamo i tuoi dati</summary>
+      <p>Inbox0 non ha strumenti di analisi, pubblicità, tracciamento di terze parti né server propri. Lo sviluppatore non può vedere le tue attività, le tue note né alcun tuo contenuto.</p>
+    </details>
+    <details><summary>I tuoi dati restano con te</summary>
+      <p>I tuoi contenuti sono conservati sul tuo dispositivo e, se attivi iCloud, sincronizzati tra i tuoi dispositivi tramite CloudKit di Apple, usando il tuo account iCloud privato. Lo sviluppatore non può accedere a questi dati.</p>
+    </details>
+    <details><summary>Intelligenza sul dispositivo</summary>
+      <p>Le funzioni di IA (classificazione, estrazione, ricerca semantica, riassunti) vengono eseguite sul tuo dispositivo con Apple Intelligence e CoreML. Per queste funzioni nessun contenuto viene inviato altrove, a meno che tu non attivi Private Cloud Compute (vedi sotto).</p>
+    </details>
+    <details><summary>Private Cloud Compute (facoltativo)</summary>
+      <p>Inbox0 può usare Private Cloud Compute, l’infrastruttura di Apple, per alcune funzioni di IA. È facoltativo e disattivato per impostazione predefinita: viene usato solo se lo attivi in Impostazioni › Intelligenza artificiale. Quando è attivo, alcune funzioni inviano il proprio contenuto (ad esempio le tue attività, la tua agenda e i riassunti del Diario) a Private Cloud Compute per generare la risposta. Secondo Apple, Private Cloud Compute non conserva questi dati né li rende accessibili ad Apple. Inbox0 non invia questi dati a nessuna terza parte e noi non li riceviamo né li conserviamo mai. Se lo disattivi, tutto torna a essere elaborato sul tuo dispositivo.</p>
+    </details>
+    <details><summary>Permessi che controlli tu</summary>
+      <p>Fotocamera (scansione di documenti/OCR), microfono e riconoscimento vocale (acquisizione vocale), contatti (delegare un’attività “in attesa” a una persona), posizione (promemoria di contesto facoltativi / geofencing) e calendario/promemoria (integrazione facoltativa) vengono usati solo per la funzione indicata, solo dopo che hai concesso il permesso e solo sul tuo dispositivo.</p>
+    </details>
+    <details><summary>Terze parti</summary>
+      <p>Apple elabora la tua sincronizzazione iCloud, le tue richieste a Private Cloud Compute se lo attivi e, se acquisti Inbox0 Pro, il tuo acquisto, secondo l’informativa sulla privacy di Apple.</p>
+    </details>
+    <details><summary>Minori</summary>
+      <p>Inbox0 non raccoglie nulla da nessuno.</p>
+    </details>
+    <details><summary>Modifiche</summary>
+      <p>Aggiorneremo questa pagina se questa informativa cambia.</p>
+    </details>
+    <details><summary>Contatti</summary>
+      <p><a href="mailto:inbox0.app@gmail.com">inbox0.app@gmail.com</a></p>
+    </details>
+    <p class="nav"><a href="support.html#it">Supporto</a></p>
+  </section>
+<!-- /lang:it -->
+<!-- lang:pt-BR -->
+  <section class="l" lang="pt-BR" id="pt-BR" data-title="Inbox0 — Política de Privacidade" data-label="Idioma">
+    <h1>Política de Privacidade</h1>
+    <p class="updated">Última atualização: 4 de dezembro de 2026</p>
+    <div class="short">
+      <h2>Em resumo</h2>
+      <ul>
+        <li><span class="e" aria-hidden="true">🙅</span><span>Não é necessário ter conta nem se cadastrar.</span></li>
+        <li><span class="e" aria-hidden="true">🛡️</span><span>Não coletamos seus dados: sem análises, sem publicidade, sem rastreamento de terceiros e sem servidores próprios.</span></li>
+        <li><span class="e" aria-hidden="true">☁️</span><span>Seus dados ficam no seu dispositivo e, se você ativar o iCloud, na sua própria conta privada do iCloud.</span></li>
+        <li><span class="e" aria-hidden="true">🧠</span><span>Os recursos de IA são executados no seu dispositivo; o Private Cloud Compute é opcional e vem desativado por padrão.</span></li>
+      </ul>
+    </div>
+    <p>O Inbox0 foi projetado para que seus dados continuem sendo seus.</p>
+    <details><summary>Sem conta, sem cadastro</summary>
+      <p>O Inbox0 não exige conta nem login.</p>
+    </details>
+    <details><summary>Não coletamos seus dados</summary>
+      <p>O Inbox0 não tem análises, publicidade, rastreamento de terceiros nem servidores próprios. O desenvolvedor não pode ver suas tarefas, suas notas nem nenhum dos seus conteúdos.</p>
+    </details>
+    <details><summary>Seus dados ficam com você</summary>
+      <p>Seu conteúdo é armazenado no seu dispositivo e, se você ativar o iCloud, sincronizado entre os seus dispositivos pelo CloudKit da Apple, usando a sua própria conta privada do iCloud. O desenvolvedor não tem acesso a esses dados.</p>
+    </details>
+    <details><summary>Inteligência no dispositivo</summary>
+      <p>Os recursos de IA (classificação, extração, busca semântica, resumos) são executados no seu dispositivo com o Apple Intelligence e o CoreML. Nenhum conteúdo é enviado para lugar algum nesses recursos, a menos que você ative o Private Cloud Compute (abaixo).</p>
+    </details>
+    <details><summary>Private Cloud Compute (opcional)</summary>
+      <p>O Inbox0 pode usar o Private Cloud Compute, a infraestrutura da Apple, em alguns recursos de IA. É opcional e vem desativado por padrão: só é usado se você ativá-lo em Ajustes › Inteligência Artificial. Quando está ativado, alguns recursos enviam o seu conteúdo (por exemplo, suas tarefas, sua agenda e os resumos do Diário) ao Private Cloud Compute para gerar a resposta. Segundo a Apple, o Private Cloud Compute não armazena esses dados nem os torna acessíveis à Apple. O Inbox0 não envia esses dados a nenhum terceiro, e nós nunca os recebemos nem os armazenamos. Se você o desativar, tudo volta a ser processado no seu dispositivo.</p>
+    </details>
+    <details><summary>Permissões que você controla</summary>
+      <p>Câmera (escaneamento de documentos/OCR), microfone e reconhecimento de fala (captura por voz), contatos (delegar um “aguardando” a uma pessoa), localização (lembretes de contexto opcionais / geofencing) e calendário/lembretes (integração opcional) são usados apenas para o recurso indicado, somente depois de você conceder a permissão e somente no seu dispositivo.</p>
+    </details>
+    <details><summary>Terceiros</summary>
+      <p>A Apple processa a sua sincronização do iCloud, as suas solicitações ao Private Cloud Compute, se você o ativar, e, se você comprar o Inbox0 Pro, a sua compra, de acordo com a própria política de privacidade da Apple.</p>
+    </details>
+    <details><summary>Crianças</summary>
+      <p>O Inbox0 não coleta nada de ninguém.</p>
+    </details>
+    <details><summary>Alterações</summary>
+      <p>Atualizaremos esta página se esta política mudar.</p>
+    </details>
+    <details><summary>Contato</summary>
+      <p><a href="mailto:inbox0.app@gmail.com">inbox0.app@gmail.com</a></p>
+    </details>
+    <p class="nav"><a href="support.html#pt-BR">Suporte</a></p>
+  </section>
+<!-- /lang:pt-BR -->
+<!-- lang:ja -->
+  <section class="l" lang="ja" id="ja" data-title="Inbox0 — プライバシーポリシー" data-label="言語">
+    <h1>プライバシーポリシー</h1>
+    <p class="updated">最終更新日：2026年12月4日</p>
+    <div class="short">
+      <h2>要点</h2>
+      <ul>
+        <li><span class="e" aria-hidden="true">🙅</span><span>アカウントの作成や登録は不要です。</span></li>
+        <li><span class="e" aria-hidden="true">🛡️</span><span>データは収集しません。アナリティクス、広告、第三者によるトラッキングはなく、独自のサーバーもありません。</span></li>
+        <li><span class="e" aria-hidden="true">☁️</span><span>データはお使いのデバイスに保存され、iCloudを有効にした場合は、ご自身のプライベートなiCloudアカウントにも保存されます。</span></li>
+        <li><span class="e" aria-hidden="true">🧠</span><span>AI機能はデバイス上で動作します。Private Cloud Computeは任意で、初期設定ではオフです。</span></li>
+      </ul>
+    </div>
+    <p>Inbox0は、データをご自身のものとして守る設計です。</p>
+    <details><summary>アカウント不要、登録不要</summary>
+      <p>Inbox0にはアカウントもログインも必要ありません。</p>
+    </details>
+    <details><summary>データは収集しません</summary>
+      <p>Inbox0にはアナリティクス、広告、第三者によるトラッキングはなく、独自のサーバーもありません。開発者がタスクやメモをはじめ、コンテンツのいずれも見ることはできません。</p>
+    </details>
+    <details><summary>データは手元に残ります</summary>
+      <p>コンテンツはお使いのデバイスに保存されます。iCloudを有効にした場合は、ご自身のプライベートなiCloudアカウントを使い、AppleのCloudKitを通じてデバイス間で同期されます。このデータに開発者がアクセスすることはできません。</p>
+    </details>
+    <details><summary>デバイス上のインテリジェンス</summary>
+      <p>AI機能（分類、抽出、セマンティック検索、要約）は、Apple IntelligenceとCoreMLを使ってデバイス上で動作します。これらの機能のためにコンテンツがどこかへ送信されることはありません。ただし、Private Cloud Compute（下記）をオンにした場合を除きます。</p>
+    </details>
+    <details><summary>Private Cloud Compute（任意）</summary>
+      <p>Inbox0では、一部のAI機能にAppleのインフラであるPrivate Cloud Computeを利用できます。これは任意で、初期設定ではオフです。「設定」›「人工知能」でオンにした場合にのみ使用されます。オンにすると、一部の機能は、応答を生成するためにコンテンツ（たとえばタスク、予定、ジャーナルの要約）をPrivate Cloud Computeに送信します。Appleによると、Private Cloud Computeはこのデータを保存せず、Appleがアクセスすることもできません。Inbox0がこのデータを第三者に送信することはなく、私たちがこれを受信または保存することもありません。オフにすると、すべての処理が再びデバイス上で行われます。</p>
+    </details>
+    <details><summary>ご自身で管理する権限</summary>
+      <p>カメラ（書類のスキャン／OCR）、マイクと音声認識（音声での入力）、連絡先（「連絡待ち」を相手に委任する場合）、位置情報（任意のコンテキストリマインダー／ジオフェンス）、カレンダーとリマインダー（任意の連携）は、記載した機能のためだけに、許可した後にのみ、デバイス上でのみ使用されます。</p>
+    </details>
+    <details><summary>第三者</summary>
+      <p>Appleは、iCloud同期、オンにした場合のPrivate Cloud Computeのリクエスト、およびInbox0 Proを購入した場合はその購入を、Apple自身のプライバシーポリシーに基づいて処理します。</p>
+    </details>
+    <details><summary>お子様</summary>
+      <p>Inbox0は、誰からも何も収集しません。</p>
+    </details>
+    <details><summary>変更</summary>
+      <p>本ポリシーに変更があった場合は、このページを更新します。</p>
+    </details>
+    <details><summary>お問い合わせ</summary>
+      <p><a href="mailto:inbox0.app@gmail.com">inbox0.app@gmail.com</a></p>
+    </details>
+    <p class="nav"><a href="support.html#ja">サポート</a></p>
+  </section>
+<!-- /lang:ja -->
+<!-- lang:ko -->
+  <section class="l" lang="ko" id="ko" data-title="Inbox0 — 개인정보 처리방침" data-label="언어">
+    <h1>개인정보 처리방침</h1>
+    <p class="updated">최종 업데이트: 2026년 12월 4일</p>
+    <div class="short">
+      <h2>요약</h2>
+      <ul>
+        <li><span class="e" aria-hidden="true">🙅</span><span>계정이나 가입이 필요 없어요.</span></li>
+        <li><span class="e" aria-hidden="true">🛡️</span><span>저희는 사용자의 데이터를 수집하지 않아요. 분석 도구도, 광고도, 제3자 추적도, 자체 서버도 없어요.</span></li>
+        <li><span class="e" aria-hidden="true">☁️</span><span>데이터는 기기에 보관되고, iCloud를 켜면 사용자 본인의 개인 iCloud 계정에 보관돼요.</span></li>
+        <li><span class="e" aria-hidden="true">🧠</span><span>AI 기능은 기기에서 실행돼요. Private Cloud Compute는 선택 사항이며 기본적으로 꺼져 있어요.</span></li>
+      </ul>
+    </div>
+    <p>Inbox0는 사용자의 데이터를 사용자의 것으로 지키도록 설계되었어요.</p>
+    <details><summary>계정 없음, 가입 없음</summary>
+      <p>Inbox0는 계정이나 로그인이 필요하지 않아요.</p>
+    </details>
+    <details><summary>데이터를 수집하지 않아요</summary>
+      <p>Inbox0에는 분석 도구도, 광고도, 제3자 추적도, 자체 서버도 없어요. 개발자는 사용자의 할 일, 메모 등 어떤 콘텐츠도 볼 수 없어요.</p>
+    </details>
+    <details><summary>데이터는 사용자에게 남아 있어요</summary>
+      <p>콘텐츠는 기기에 저장되고, iCloud를 켜면 사용자 본인의 개인 iCloud 계정을 통해 Apple의 CloudKit으로 기기 간에 동기화돼요. 개발자는 이 데이터에 접근할 수 없어요.</p>
+    </details>
+    <details><summary>기기 내 인텔리전스</summary>
+      <p>AI 기능(분류, 추출, 시맨틱 검색, 요약)은 Apple Intelligence와 CoreML을 사용해 기기에서 실행돼요. Private Cloud Compute(아래 참조)를 켜지 않는 한, 이 기능들을 위해 콘텐츠가 어디로도 전송되지 않아요.</p>
+    </details>
+    <details><summary>Private Cloud Compute(선택 사항)</summary>
+      <p>Inbox0는 일부 AI 기능에 Apple의 인프라인 Private Cloud Compute를 사용할 수 있어요. 선택 사항이며 기본적으로 꺼져 있어요. 설정 › AI에서 켠 경우에만 사용돼요. 켜져 있으면 일부 기능이 응답을 생성하기 위해 콘텐츠(예: 할 일, 일정, 저널 요약)를 Private Cloud Compute로 보내요. Apple에 따르면 Private Cloud Compute는 이 데이터를 저장하지 않고, Apple도 접근할 수 없게 해요. Inbox0는 이 데이터를 어떤 제3자에게도 보내지 않으며, 저희는 이 데이터를 받거나 저장하지 않아요. 끄면 모든 것이 다시 기기에서 처리돼요.</p>
+    </details>
+    <details><summary>사용자가 직접 제어하는 권한</summary>
+      <p>카메라(문서 스캔/OCR), 마이크와 음성 인식(음성 수집), 연락처(‘대기 중’ 항목을 사람에게 위임), 위치(선택적인 컨텍스트 미리 알림/지오펜싱), 캘린더/미리 알림(선택적 연동)은 명시된 기능에만, 사용자가 권한을 허용한 후에만, 그리고 기기에서만 사용돼요.</p>
+    </details>
+    <details><summary>제3자</summary>
+      <p>Apple이 iCloud 동기화, 켠 경우의 Private Cloud Compute 요청, 그리고 Inbox0 Pro를 구입한 경우의 구입을 Apple 자체 개인정보 처리방침에 따라 처리해요.</p>
+    </details>
+    <details><summary>어린이</summary>
+      <p>Inbox0는 누구에게서도 아무것도 수집하지 않아요.</p>
+    </details>
+    <details><summary>변경 사항</summary>
+      <p>이 방침이 변경되면 이 페이지를 업데이트할게요.</p>
+    </details>
+    <details><summary>문의</summary>
+      <p><a href="mailto:inbox0.app@gmail.com">inbox0.app@gmail.com</a></p>
+    </details>
+    <p class="nav"><a href="support.html#ko">지원</a></p>
+  </section>
+<!-- /lang:ko -->
 
   <footer>© 2026 Simon Santín · Inbox0</footer>
 </div>
+<script>
+(function(){
+  var NAMES={en:'English',es:'Español',de:'Deutsch',fr:'Français',it:'Italiano','pt-BR':'Português (Brasil)',ja:'日本語',ko:'한국어'}, ORDER=['en','es','de','fr','it','pt-BR','ja','ko'];
+  var secs=[].slice.call(document.querySelectorAll('section.l')), have={};
+  // Sin id en las secciones: así el navegador no baja hasta #xx y la cabecera con el selector queda a la vista. Sin JS
+  // este script no corre y los id siguen sirviendo de anclas.
+  secs.forEach(function(s){s.setAttribute('data-l',s.id);s.removeAttribute('id');have[s.getAttribute('data-l')]=s;});
+  var sel=document.getElementById('lang');
+  secs.forEach(function(s){var o=document.createElement('option');var k=s.getAttribute('data-l');o.value=k;o.textContent=NAMES[k]||k;sel.appendChild(o);});
+  function fromHash(){var h=decodeURIComponent((location.hash||'').slice(1));return have[h]?h:null;}
+  function fromStore(){try{var v=localStorage.getItem('inbox0.lang');return have[v]?v:null;}catch(e){return null;}}
+  function fromNav(){
+    var MAP={es:'es',en:'en',de:'de',fr:'fr',it:'it',pt:'pt-BR',ja:'ja',ko:'ko'};
+    var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];
+    for(var i=0;i<ls.length;i++){var p=String(ls[i]).toLowerCase().split('-')[0];if(MAP[p]&&have[MAP[p]])return MAP[p];}
+    return null;
+  }
+  function show(l){
+    secs.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-l')===l);});
+    var s=have[l];sel.value=l;
+    document.documentElement.lang=l;window.scrollTo(0,0);
+    if(s.dataset.title)document.title=s.dataset.title;
+    if(s.dataset.label)sel.setAttribute('aria-label',s.dataset.label);
+  }
+  show(fromHash()||fromStore()||fromNav()||'en');
+  window.addEventListener('load',function(){window.scrollTo(0,0);});
+  sel.addEventListener('change',function(){
+    try{localStorage.setItem('inbox0.lang',sel.value);}catch(e){}
+    history.replaceState(null,'','#'+sel.value);show(sel.value);
+  });
+  window.addEventListener('hashchange',function(){var h=fromHash();if(h)show(h);});
+  var opened=[];
+  function pre(){opened=[];[].forEach.call(document.querySelectorAll('details'),function(d){if(!d.open){d.open=true;opened.push(d);}});}
+  function post(){opened.forEach(function(d){d.open=false;});opened=[];}
+  window.addEventListener('beforeprint',pre);window.addEventListener('afterprint',post);
+})();
+</script>
 </body>
 </html>
